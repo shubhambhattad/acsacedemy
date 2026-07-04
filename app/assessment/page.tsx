@@ -254,7 +254,7 @@ export default function AssessmentPage() {
       readinessColor = 'border-yellow-500/20 text-yellow-600 dark:text-yellow-500 bg-yellow-500/5'
     }
 
-    setResults({
+    const computedResults = {
       score,
       maxScore,
       correct,
@@ -263,8 +263,24 @@ export default function AssessmentPage() {
       readiness,
       readinessColor,
       subjectScores: subjectBreakdown,
-    })
+    }
+
+    setResults(computedResults)
     setStep(3)
+
+    // Submit to database
+    fetch('/api/leads/assessment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userInfo,
+        results: {
+          ...computedResults,
+          pct: scorePct,
+        },
+        answers: selectedAnswers,
+      }),
+    }).catch(err => console.error('Error submitting assessment:', err))
   }
 
   return (

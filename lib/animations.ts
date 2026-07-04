@@ -170,7 +170,7 @@ export function initActiveNavLink() {
     onUpdate: () => {
       links.forEach((link) => {
         const href = link.getAttribute('href')
-        if (!href) return
+        if (!href || !href.startsWith('#') || href === '#') return
         const section = document.querySelector(href)
         if (!section) return
         const rect = section.getBoundingClientRect()

@@ -112,10 +112,22 @@ export default function Assessment() {
     const correct = qs.filter((q, i) => ans[i] === q.ans).length
     const wrong = qs.filter((q, i) => ans[i] !== null && ans[i] !== q.ans).length
     const skipped = qs.filter((_, i) => ans[i] === null).length
-    setResults({ score, maxScore, pct, readiness, readinessColor, subjectScores: subjectData, correct, wrong, skipped })
+    const computedResults = { score, maxScore, pct, readiness, readinessColor, subjectScores: subjectData, correct, wrong, skipped }
+    setResults(computedResults)
     setStep(3)
     setTimeout(() => fireConfetti(confettiRef.current), 200)
-  }, [negativeMarking, stopTimer])
+
+    // Submit to database
+    fetch('/api/leads/assessment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userInfo,
+        results: computedResults,
+        answers: ans,
+      }),
+    }).catch(err => console.error('Error submitting assessment:', err))
+  }, [negativeMarking, stopTimer, userInfo])
 
   const goToQuestion = useCallback((idx: number, qs?: Question[], ans?: (number | null)[]) => {
     stopTimer()

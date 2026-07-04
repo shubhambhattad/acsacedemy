@@ -8,11 +8,39 @@ import { Card, CardContent } from '@/components/ui/card'
 export default function Counselling() {
   const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [loading, setLoading] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => setSubmitted(false), 4000)
-    ;(e.target as HTMLFormElement).reset()
+    setLoading(true)
+
+    const form = e.target as HTMLFormElement
+    const formData = new FormData(form)
+
+    try {
+      const response = await fetch('/api/leads/counselling', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          phone: formData.get('phone'),
+          email: formData.get('email'),
+          exam: formData.get('exam'),
+          batch: formData.get('batch'),
+          message: formData.get('message'),
+        }),
+      })
+
+      if (response.ok) {
+        setSubmitted(true)
+        setTimeout(() => setSubmitted(false), 4000)
+        form.reset()
+      }
+    } catch (error) {
+      console.error('Error submitting counselling form:', error)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -169,9 +197,18 @@ export default function Counselling() {
                         className="w-full bg-acs-cream border border-border/50 px-4 py-2.5 text-sm rounded-lg focus:ring-2 focus:ring-acs-blue/20 focus:border-acs-blue/40 outline-none transition-all resize-none"
                       />
                     </div>
-                    <Button type="submit" className="w-full bg-acs-blue hover:bg-acs-blue-light text-white font-semibold py-6 rounded-lg gap-2 text-sm shadow-md shadow-acs-blue/15">
-                      <CalendarRange className="size-4" />
-                      <span>Book Free Counselling</span>
+                    <Button type="submit" className="w-full bg-acs-blue hover:bg-acs-blue-light text-white font-semibold py-6 rounded-lg gap-2 text-sm shadow-md shadow-acs-blue/15" disabled={loading}>
+                      {loading ? (
+                        <>
+                          <i className="fas fa-spinner fa-spin"></i>
+                          <span>Submitting...</span>
+                        </>
+                      ) : (
+                        <>
+                          <CalendarRange className="size-4" />
+                          <span>Book Free Counselling</span>
+                        </>
+                      )}
                     </Button>
                     <p className="text-[10px] text-muted-foreground text-center">
                       By submitting, you agree to be contacted by ACS Academy.
