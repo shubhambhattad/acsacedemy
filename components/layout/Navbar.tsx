@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import gsap from 'gsap'
 
 export default function Navbar() {
@@ -37,37 +38,37 @@ export default function Navbar() {
   return (
     <header className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
       <nav className="nav-container">
-        <a href="#home" className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <Link href="/" className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <Image src="/images/logo.jpeg" alt="ACS Academy" className="nav-logo-img" width={160} height={50} priority />
-        </a>
+        </Link>
 
         <ul className={`nav-links${menuOpen ? ' open' : ''}`} id="navLinks">
-          <li><a href="#home" className="nav-link" onClick={closeMenu}>Home</a></li>
-          <li><a href="#about" className="nav-link" onClick={closeMenu}>About Us</a></li>
+          <li><Link href="/" className="nav-link" onClick={closeMenu}>Home</Link></li>
+          <li><Link href="/about" className="nav-link" onClick={closeMenu}>About Us</Link></li>
           <li className="dropdown">
-            <a href="#courses" className="nav-link">Courses <i className="fas fa-chevron-down"></i></a>
+            <Link href="/courses" className="nav-link" onClick={closeMenu}>Courses <i className="fas fa-chevron-down"></i></Link>
             <div className="dropdown-menu">
-              <a href="#courses" onClick={closeMenu}>Banking Exams</a>
-              <a href="#courses" onClick={closeMenu}>SSC &amp; Govt</a>
-              <a href="#courses" onClick={closeMenu}>MBA Entrance</a>
-              <a href="#courses" onClick={closeMenu}>Defence</a>
-              <a href="#courses" onClick={closeMenu}>Law Entrance</a>
-              <a href="#courses" onClick={closeMenu}>MCA / IT</a>
-              <a href="#courses" onClick={closeMenu}>CUET / BBA</a>
+              <Link href="/courses" onClick={closeMenu}>Banking Exams</Link>
+              <Link href="/courses" onClick={closeMenu}>SSC &amp; Govt</Link>
+              <Link href="/courses" onClick={closeMenu}>MBA Entrance</Link>
+              <Link href="/courses" onClick={closeMenu}>Defence</Link>
+              <Link href="/courses" onClick={closeMenu}>Law Entrance</Link>
+              <Link href="/courses" onClick={closeMenu}>MCA / IT</Link>
+              <Link href="/courses" onClick={closeMenu}>CUET / BBA</Link>
             </div>
           </li>
-          <li><a href="#assessment" className="nav-link" onClick={closeMenu}>Free Test</a></li>
-          <li><a href="#test-series" className="nav-link" onClick={closeMenu}>Test Series</a></li>
-          <li><a href="#success" className="nav-link" onClick={closeMenu}>Success Stories</a></li>
-          <li><a href="#faculty" className="nav-link" onClick={closeMenu}>Faculty</a></li>
-          <li><a href="#blog" className="nav-link" onClick={closeMenu}>Blogs</a></li>
-          <li><a href="#youtube" className="nav-link" onClick={closeMenu}>YouTube</a></li>
-          <li><a href="#contact" className="nav-link" onClick={closeMenu}>Contact</a></li>
+          <li><Link href="/assessment" className="nav-link" onClick={closeMenu}>Free Test</Link></li>
+          <li><Link href="/courses" className="nav-link" onClick={closeMenu}>Test Series</Link></li>
+          <li><Link href="/success-stories" className="nav-link" onClick={closeMenu}>Success Stories</Link></li>
+          <li><Link href="/faculty" className="nav-link" onClick={closeMenu}>Faculty</Link></li>
+          <li><Link href="/blog" className="nav-link" onClick={closeMenu}>Blogs</Link></li>
+          <li><Link href="/youtube" className="nav-link" onClick={closeMenu}>YouTube</Link></li>
+          <li><Link href="/contact" className="nav-link" onClick={closeMenu}>Contact</Link></li>
         </ul>
 
         <div className="nav-actions">
           <a href="tel:+918149895185" className="nav-phone"><i className="fas fa-phone"></i> +91 81498 95185</a>
-          <a href="#counselling" className="btn-enroll magnetic" onClick={closeMenu}>Enroll Now</a>
+          <Link href="/#counselling" className="btn-enroll magnetic" onClick={closeMenu}>Enroll Now</Link>
           <button className={`nav-toggle${menuOpen ? ' open' : ''}`} id="navToggle" aria-label="Menu" onClick={toggleMenu}>
             <span ref={el => { spansRef.current[0] = el }}></span>
             <span ref={el => { spansRef.current[1] = el }}></span>

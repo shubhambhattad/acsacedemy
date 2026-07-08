@@ -1,7 +1,20 @@
 import type { Metadata } from 'next'
-import { Onest } from 'next/font/google'
+import { Poppins, Inter, Onest } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
-import { cn } from "@/lib/utils";
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-poppins',
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
 
 const onest = Onest({
   subsets: ['latin'],
@@ -59,13 +72,19 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cn(onest.variable)}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable} ${onest.variable}`}>
       <head>
         <link rel="icon" href="/logo.jpeg" />
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
         {children}
+        <Script
+          src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   )
