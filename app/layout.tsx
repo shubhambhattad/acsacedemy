@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Poppins, Inter, Onest } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
+import { SanityLive } from '@/sanity/lib/live'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <SanityLive />
         <Script
           src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"
           strategy="lazyOnload"
@@ -89,3 +91,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   )
 }
+

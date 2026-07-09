@@ -66,8 +66,55 @@ const panels: Record<string, CourseCard[]> = {
   ],
 }
 
-export default function Courses() {
+interface CoursesProps {
+  initialCourses?: any[]
+}
+
+export default function Courses({ initialCourses }: CoursesProps) {
   const [activeTab, setActiveTab] = useState('banking')
+
+  const coursesPanels = (() => {
+    if (initialCourses && initialCourses.length > 0) {
+      const CATEGORY_DEFAULT_ICONS: Record<string, { icon: string; iconClass?: string }> = {
+        banking: { icon: 'fa-university' },
+        govt: { icon: 'fa-shield-alt' },
+        mba: { icon: 'fa-briefcase', iconClass: 'green' },
+        defence: { icon: 'fa-medal' },
+        law: { icon: 'fa-gavel' },
+        ug: { icon: 'fa-graduation-cap' },
+        tech: { icon: 'fa-laptop-code' },
+      }
+
+      const dynamicPanels: Record<string, CourseCard[]> = {
+        banking: [],
+        govt: [],
+        mba: [],
+        defence: [],
+        law: [],
+        ug: [],
+        tech: [],
+      }
+      initialCourses.forEach((c: any) => {
+        const cat = c.category
+        if (dynamicPanels[cat]) {
+          const defaultStyle = CATEGORY_DEFAULT_ICONS[cat] || { icon: 'fa-graduation-cap' }
+          dynamicPanels[cat].push({
+            name: c.name,
+            badge: c.badge,
+            badgeClass: c.badgeClass === 'popular' ? 'popular' : undefined,
+            icon: defaultStyle.icon,
+            iconClass: defaultStyle.iconClass || undefined,
+            desc: c.desc,
+            duration: c.duration,
+            eligibility: c.eligibility,
+            batch: c.batch,
+          })
+        }
+      })
+      return dynamicPanels
+    }
+    return panels
+  })()
 
   const switchTab = (key: string) => {
     setActiveTab(key)
@@ -100,7 +147,7 @@ export default function Courses() {
           ))}
         </div>
 
-        {Object.entries(panels).map(([key, cards]) => (
+        {Object.entries(coursesPanels).map(([key, cards]) => (
           <div key={key} className={`course-panel${activeTab === key ? ' active' : ''}`} id={`panel-${key}`}>
             <div className="course-grid">
               {cards.map(c => (
