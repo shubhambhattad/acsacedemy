@@ -3,12 +3,15 @@
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import gsap from 'gsap'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const spansRef = useRef<(HTMLSpanElement | null)[]>([])
+  const pathname = usePathname()
+  const isHome = pathname === '/'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -35,8 +38,10 @@ export default function Navbar() {
     spansRef.current.forEach(s => s && gsap.to(s, { rotate: 0, y: 0, opacity: 1, duration: 0.3 }))
   }
 
+  const showScrolled = !isHome || scrolled
+
   return (
-    <header className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
+    <header className={`navbar${showScrolled ? ' scrolled' : ''}`} id="navbar">
       <nav className="nav-container">
         <Link href="/" className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <Image src="/images/logo.jpeg" alt="ACS Academy" className="nav-logo-img" width={160} height={50} priority />

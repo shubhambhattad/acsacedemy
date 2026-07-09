@@ -123,8 +123,10 @@ export default function Courses() {
         ))}
 
         <div className="courses-cta glass-card">
-          <h3>Not sure which course to pick?</h3>
-          <p>Our counsellors will help you choose the right course based on your background, target exam and goals.</p>
+          <div className="cta-content">
+            <h3>Not sure which course to pick?</h3>
+            <p>Our counsellors will help you choose the right course based on your background, target exam and goals.</p>
+          </div>
           <a href="#counselling" className="btn-primary magnetic"><i className="fas fa-calendar-check"></i> Book Free Counselling</a>
         </div>
       </div>
