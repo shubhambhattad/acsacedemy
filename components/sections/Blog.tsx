@@ -84,9 +84,14 @@ export default function Blog({ initialPosts }: BlogProps) {
                 return (
                   <article key={post.slug || index} className="blog-card featured-blog glass-card" itemScope itemType="https://schema.org/BlogPosting">
                     <div className="blog-img">
-                      <div className={`blog-img-placeholder ${style.color}`}>
-                        <i className={`fas ${style.icon}`}></i>
-                      </div>
+                      {post.imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className={`blog-img-placeholder ${style.color}`}>
+                          <i className={`fas ${style.icon}`}></i>
+                        </div>
+                      )}
                       <div className="blog-badge">{post.category}</div>
                     </div>
                     <div className="blog-content">
@@ -118,9 +123,14 @@ export default function Blog({ initialPosts }: BlogProps) {
               return (
                 <article key={post.slug || index} className="blog-card glass-card" itemScope itemType="https://schema.org/BlogPosting">
                   <div className="blog-img small">
-                    <div className={`blog-img-placeholder ${style.color}`}>
-                      <i className={`fas ${style.icon}`}></i>
-                    </div>
+                    {post.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className={`blog-img-placeholder ${style.color}`}>
+                        <i className={`fas ${style.icon}`}></i>
+                      </div>
+                    )}
                     <div className="blog-badge">{post.category}</div>
                   </div>
                   <div className="blog-content">

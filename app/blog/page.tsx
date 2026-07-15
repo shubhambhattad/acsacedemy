@@ -15,7 +15,8 @@ const BLOGS_QUERY = defineQuery(`
     publishedAt,
     excerpt,
     content,
-    tags
+    tags,
+    "imageUrl": image.asset->url
   }
 `)
 

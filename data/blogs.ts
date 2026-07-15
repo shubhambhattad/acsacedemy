@@ -9,6 +9,7 @@ export interface BlogPost {
   content: string
   tags: string[]
   iconColor: string
+  imageUrl?: string
 }
 
 export const blogs: BlogPost[] = [
@@ -20,6 +21,7 @@ export const blogs: BlogPost[] = [
     readTime: '8 min read',
     publishedAt: 'June 20, 2026',
     excerpt: 'A comprehensive, exam-topper-approved strategy to crack IBPS PO 2026 in your first attempt.',
+    imageUrl: '/images/courses-poster-tanmay.jpeg',
     content: `
       <p>Cracking the IBPS PO exam requires a combination of speed, accuracy, and clear conceptual understanding. In this guide, we lay down a month-wise preparation plan designed by senior banking faculty at ACS Academy Pune.</p>
       
@@ -43,16 +45,11 @@ export const blogs: BlogPost[] = [
     readTime: '5 min read',
     publishedAt: 'June 15, 2026',
     excerpt: 'Complete comparison of exam pattern, difficulty, college options & ROI for Maharashtra students.',
+    imageUrl: '/images/why-choose-acs-infographic.jpeg',
     content: `
       <p>Many MBA aspirants in Pune face the dilemma of choosing between CAT and MAH MBA CET. While CAT is a national-level exam opening doors to IIMs and other top-tier business schools, MAH MBA CET is a state-level exam that is highly popular for colleges like JBIMS, SIMSREE, and PUMBA.</p>
       
       <h3>Key Differences:</h3>
-      <ul>
-        <li><strong>Exam Pattern:</strong> CAT has sectional timing and negative marking, whereas MAH CET has no negative marking and no sectional time limits.</li>
-        <li><strong>Difficulty:</strong> CAT focuses heavily on deep problem-solving skills and verbal comprehension. CET is a speed-based test with 200 questions to be solved in 150 minutes.</li>
-        <li><strong>College Opportunities:</strong> CAT scores open doors across India. CET is the primary gateway for top management colleges in Maharashtra.</li>
-      </ul>
-      
       <p>At ACS Academy, we recommend students to prepare for both exams simultaneously. The core syllabus of Quant, DI, LR, and Verbal is similar. Transitioning from CAT concepts to CET speed-based practice is highly effective.</p>
     `,
     tags: ['#MBACET', '#CAT2026', '#MBAAspirants'],
@@ -66,6 +63,7 @@ export const blogs: BlogPost[] = [
     readTime: '6 min read',
     publishedAt: 'June 10, 2026',
     excerpt: 'Everything you need to know about SSC CGL 2026 – tier-wise syllabus, strategy and cut-offs.',
+    imageUrl: '/images/acs-promo-poster.jpeg',
     content: `
       <p>The Staff Selection Commission (SSC) Combined Graduate Level (CGL) is one of the most sought-after examinations for securing premium government jobs. Let's break down the structure and syllabus for 2026 beginners.</p>
       

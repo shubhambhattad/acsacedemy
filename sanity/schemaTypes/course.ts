@@ -49,8 +49,40 @@ export const course = defineType({
     }),
 
     defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      options: {
+        source: 'name',
+        maxLength: 96,
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'image',
+      title: 'Course Image',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+    }),
+    defineField({
+      name: 'detailedDesc',
+      title: 'Detailed Description',
+      type: 'array',
+      of: [{ type: 'block' }],
+      description: 'Detailed overview of the course. Fallback to description if not provided.',
+    }),
+    defineField({
+      name: 'features',
+      title: 'Course Features',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'List of features/benefits (e.g., "120+ Live Lectures", "Weekly Mock Tests")',
+    }),
+    defineField({
       name: 'desc',
-      title: 'Description',
+      title: 'Short Description',
       type: 'text',
       validation: (Rule) => Rule.required(),
     }),

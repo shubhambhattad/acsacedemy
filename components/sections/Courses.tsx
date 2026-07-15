@@ -2,6 +2,9 @@
 
 import { useState } from 'react'
 import gsap from 'gsap'
+import Link from 'next/link'
+
+const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 const tabs = [
   { key: 'banking', label: 'Banking' },
@@ -13,9 +16,9 @@ const tabs = [
   { key: 'tech', label: 'Technical' },
 ]
 
-type CourseCard = { badge: string; badgeClass?: string; icon: string; iconClass?: string; name: string; desc: string; duration: string; eligibility: string; batch: string }
+type CourseCard = { slug?: string; badge: string; badgeClass?: string; icon: string; iconClass?: string; name: string; desc: string; duration: string; eligibility: string; batch: string }
 
-const panels: Record<string, CourseCard[]> = {
+export const panels: Record<string, CourseCard[]> = {
   banking: [
     { badge:'Banking', icon:'fa-university', name:'IBPS PO', desc:'Complete preparation for Probationary Officer – prelims to interview', duration:'6 Months', eligibility:'Graduates', batch:'July 2026' },
     { badge:'Banking', icon:'fa-university', name:'IBPS Clerk', desc:'In-depth coaching for Clerical Cadre examination with complete syllabus coverage', duration:'4 Months', eligibility:'10+2 / Graduate', batch:'July 2026' },
@@ -99,6 +102,7 @@ export default function Courses({ initialCourses }: CoursesProps) {
         if (dynamicPanels[cat]) {
           const defaultStyle = CATEGORY_DEFAULT_ICONS[cat] || { icon: 'fa-graduation-cap' }
           dynamicPanels[cat].push({
+            slug: c.slug?.current || slugify(c.name),
             name: c.name,
             badge: c.badge,
             badgeClass: c.badgeClass === 'popular' ? 'popular' : undefined,
@@ -162,7 +166,7 @@ export default function Courses({ initialCourses }: CoursesProps) {
                     <li><i className="fas fa-users"></i> Limited Seats</li>
                   </ul>
                   <div className="cc-batch"><i className="fas fa-calendar"></i> New Batch: {c.batch}</div>
-                  <a href="#counselling" className="cc-btn">Enroll Now <i className="fas fa-arrow-right"></i></a>
+                  <Link href={`/courses/${c.slug || slugify(c.name)}`} className="cc-btn">View Details <i className="fas fa-arrow-right"></i></Link>
                 </div>
               ))}
             </div>

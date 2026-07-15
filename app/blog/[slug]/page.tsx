@@ -9,6 +9,7 @@ import { notFound } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { sanityFetch } from '@/sanity/lib/live'
 import { defineQuery, PortableText } from 'next-sanity'
+import { urlFor } from '@/sanity/lib/image'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -43,7 +44,8 @@ const BLOG_POST_QUERY = defineQuery(`
     publishedAt,
     excerpt,
     content,
-    tags
+    tags,
+    "imageUrl": image.asset->url
   }
 `)
 
@@ -58,9 +60,66 @@ const RELATED_POSTS_QUERY = defineQuery(`
     publishedAt,
     excerpt,
     content,
-    tags
+    tags,
+    "imageUrl": image.asset->url
   }
 `)
+
+const portableTextComponents: any = {
+  block: {
+    h1: ({ children }: any) => <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground mt-8 mb-4 tracking-tight">{children}</h1>,
+    h2: ({ children }: any) => <h2 className="text-xl sm:text-2xl font-bold text-foreground mt-6 mb-3 tracking-tight">{children}</h2>,
+    h3: ({ children }: any) => <h3 className="text-lg sm:text-xl font-bold text-foreground mt-5 mb-2">{children}</h3>,
+    normal: ({ children }: any) => <p className="text-sm sm:text-base leading-relaxed text-muted-foreground mt-4 mb-4">{children}</p>,
+    blockquote: ({ children }: any) => (
+      <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground bg-muted/20 py-2 px-4 rounded-r-xl my-6">
+        {children}
+      </blockquote>
+    ),
+  },
+  list: {
+    bullet: ({ children }: any) => <ul className="list-disc pl-6 space-y-2 text-muted-foreground my-4">{children}</ul>,
+    number: ({ children }: any) => <ol className="list-decimal pl-6 space-y-2 text-muted-foreground my-4">{children}</ol>,
+  },
+  listItem: {
+    bullet: ({ children }: any) => <li className="text-sm sm:text-base leading-relaxed">{children}</li>,
+    number: ({ children }: any) => <li className="text-sm sm:text-base leading-relaxed">{children}</li>,
+  },
+  marks: {
+    bold: ({ children }: any) => <strong className="font-extrabold text-foreground">{children}</strong>,
+    italic: ({ children }: any) => <em className="italic">{children}</em>,
+    code: ({ children }: any) => <code className="bg-muted px-1.5 py-0.5 rounded-md font-mono text-sm border border-border/20 text-foreground">{children}</code>,
+    link: ({ children, value }: any) => {
+      const rel = !value.href.startsWith('/') ? 'noreferrer noopener' : undefined
+      const target = !value.href.startsWith('/') ? '_blank' : undefined
+      return (
+        <a href={value.href} rel={rel} target={target} className="text-primary font-semibold hover:underline decoration-2 underline-offset-2 transition-all">
+          {children}
+        </a>
+      )
+    },
+  },
+  types: {
+    image: ({ value }: any) => {
+      return (
+        <div className="relative my-8 rounded-2xl overflow-hidden border border-border/40 bg-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={urlFor(value).url()}
+            alt={value.alt || 'Blog image'}
+            className="w-full h-auto max-h-[450px] object-cover"
+            loading="lazy"
+          />
+          {value.caption && (
+            <div className="p-3 bg-muted/30 border-t border-border/20 text-xs text-muted-foreground text-center font-medium">
+              {value.caption}
+            </div>
+          )}
+        </div>
+      )
+    },
+  },
+}
 
 function formatDate(dateString: string) {
   if (!dateString) return ''
@@ -111,137 +170,145 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-background py-12">
-        <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+      <main className="blog-details-page">
+        <div className="blog-details-container">
           
           {/* Back button */}
           <Link 
             href="/blog"
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "sm" }),
-              "mb-6 rounded-lg gap-1 flex items-center w-fit border border-border/40 hover:bg-muted"
-            )}
+            className="blog-back-btn"
           >
             <ArrowLeft className="size-4" />
             <span>Back to Blogs</span>
           </Link>
 
-          {/* Article Header */}
-          <article className="space-y-6">
-            <div className="space-y-3">
-              <span className={cn("text-xs font-bold uppercase px-3 py-1 rounded-full border tracking-wide", colors.bg, colors.text, colors.border)}>
+          {/* Article Content Area */}
+          <article className="blog-article">
+            <div>
+              <span className="blog-cat-badge">
                 {postToRender.category}
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground tracking-tight leading-tight pt-2">
+              <h1 className="blog-details-title">
                 {postToRender.title}
               </h1>
             </div>
 
             {/* Author / Date info */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-muted-foreground border-y border-border/40 py-3">
-              <div className="flex items-center gap-1">
-                <User className="size-3.5 text-primary shrink-0" />
+            <div className="blog-meta-bar">
+              <div className="blog-meta-item">
+                <User className="size-3.5" />
                 <span>{postToRender.author}</span>
               </div>
-              <span className="text-border">•</span>
-              <div className="flex items-center gap-1">
-                <Calendar className="size-3.5 text-primary shrink-0" />
+              <span>•</span>
+              <div className="blog-meta-item">
+                <Calendar className="size-3.5" />
                 <span>{formatDate(postToRender.publishedAt)}</span>
               </div>
-              <span className="text-border">•</span>
-              <div className="flex items-center gap-1">
-                <Clock className="size-3.5 text-primary shrink-0" />
+              <span>•</span>
+              <div className="blog-meta-item">
+                <Clock className="size-3.5" />
                 <span>{postToRender.readTime}</span>
               </div>
             </div>
 
+            {/* Main Featured Image */}
+            {postToRender.imageUrl && (
+              <div className="blog-featured-img-box">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={postToRender.imageUrl}
+                  alt={postToRender.title}
+                />
+              </div>
+            )}
+
             {/* Excerpt */}
-            <div className="p-4 bg-acs-cream/60 rounded-xl border border-border/40 text-xs sm:text-sm font-semibold italic text-muted-foreground leading-relaxed">
+            <div className="blog-excerpt-box">
               {postToRender.excerpt}
             </div>
 
             {/* Article Content */}
             {typeof postToRender.content === 'string' ? (
               <div 
-                className="prose prose-sm sm:prose max-w-none text-foreground/90 space-y-6 leading-relaxed pt-2"
+                className="blog-content-body"
                 dangerouslySetInnerHTML={{ __html: postToRender.content }}
               />
             ) : (
-              <div className="prose prose-sm sm:prose max-w-none text-foreground/90 space-y-6 leading-relaxed pt-2">
-                <PortableText value={postToRender.content} />
+              <div className="blog-content-body">
+                <PortableText value={postToRender.content} components={portableTextComponents} />
               </div>
             )}
 
             {/* Tags */}
-            <div className="flex flex-wrap gap-2 pt-6 border-t border-border/40">
-              {postToRender.tags?.map((tag: string) => (
-                <span key={tag} className="text-xs text-primary font-semibold">
-                  {tag}
-                </span>
-              ))}
-            </div>
+            {postToRender.tags && postToRender.tags.length > 0 && (
+              <div className="blog-tags-row">
+                {postToRender.tags.map((tag: string) => (
+                  <span key={tag} className="blog-tag-pill">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </article>
 
           {/* Related Articles Section */}
-          <div className="mt-16 pt-10 border-t border-border/40 space-y-6">
-            <h3 className="text-lg font-bold text-foreground">Related Articles</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {relatedPosts.map((rPost) => {
-                const rColors = CATEGORY_COLORS[rPost.category] || { bg: 'bg-muted', text: 'text-muted-foreground', border: 'border-border/40' }
-                return (
-                  <Card 
+          {relatedPosts.length > 0 && (
+            <div style={{ marginTop: '60px', paddingTop: '40px', borderTop: '1px solid var(--border)' }}>
+              <h3 className="blog-related-title">Related Articles</h3>
+              <div className="blog-related-grid">
+                {relatedPosts.map((rPost) => (
+                  <Link 
                     key={rPost.slug} 
-                    className="border border-border/40 bg-card hover:border-primary/20 hover:shadow-md transition-all duration-300 flex flex-col justify-between rounded-2xl"
+                    href={`/blog/${rPost.slug}`}
+                    className="blog-related-card"
                   >
-                    <CardContent className="p-5 space-y-4">
-                      <span className={cn("text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border tracking-wide w-fit block", rColors.bg, rColors.text, rColors.border)}>
+                    {/* Related Card Image */}
+                    <div className="blog-related-img">
+                      {rPost.imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img 
+                          src={rPost.imageUrl} 
+                          alt={rPost.title} 
+                        />
+                      ) : (
+                        <div className="blog-related-fallback-img">
+                          <i className="fas fa-graduation-cap" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="blog-related-info">
+                      <span className="blog-related-cat">
                         {rPost.category}
                       </span>
-                      <h4 className="text-sm font-bold text-foreground leading-snug pt-1">
-                        <Link href={`/blog/${rPost.slug}`} className="hover:text-primary transition-colors">
-                          {rPost.title}
-                        </Link>
+                      <h4 className="blog-related-headline">
+                        {rPost.title}
                       </h4>
-                      <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                        {rPost.excerpt}
-                      </p>
-                    </CardContent>
-                    <div className="border-t border-border/40 px-5 py-3 flex justify-end bg-muted/20 rounded-b-xl">
-                      <Link 
-                        href={`/blog/${rPost.slug}`}
-                        className={cn(
-                          buttonVariants({ variant: "link", size: "sm" }),
-                          "text-primary hover:text-primary/80 font-bold gap-1 text-xs px-0 h-auto py-0 flex items-center"
-                        )}
-                      >
-                        <span>Read Article</span>
-                        <ArrowRight className="size-3" />
-                      </Link>
+                      <div className="blog-related-meta">
+                        <span>{rPost.readTime}</span>
+                        <span style={{ fontWeight: '700', color: 'var(--color-acs-blue)' }}>Read Article →</span>
+                      </div>
                     </div>
-                  </Card>
-                )
-              })}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Counselling Banner */}
-          <Card className="mt-16 border border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5 p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
-            <div className="space-y-1.5 text-center sm:text-left">
-              <h3 className="text-base font-bold text-foreground">Accelerate Your Examination Preparation</h3>
-              <p className="text-xs text-muted-foreground">
+          <div className="blog-counselling-banner">
+            <div className="blog-counselling-content">
+              <h3>Accelerate Your Examination Preparation</h3>
+              <p>
                 Get targeted material, regular mock papers, and expert feedback at ACS Academy Pune.
               </p>
             </div>
             <Link 
               href="/contact"
-              className={cn(
-                buttonVariants({ size: "sm" }),
-                "bg-primary hover:bg-primary/95 text-primary-foreground font-semibold rounded-lg shrink-0 flex items-center justify-center"
-              )}
+              className="blog-counselling-btn"
             >
               Book Free Consultation
             </Link>
-          </Card>
+          </div>
 
         </div>
       </main>
@@ -273,4 +340,3 @@ export async function generateStaticParams() {
     return !duplicate
   })
 }
-
