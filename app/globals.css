@@ -583,6 +583,7 @@ input, select, textarea { font-family: inherit; outline: none; border: none; }
   gap: 3rem;
   padding: 120px 80px 180px;
   overflow: hidden;
+  max-width: 100vw;
 }
 #particleCanvas {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
@@ -2099,14 +2100,15 @@ input, select, textarea { font-family: inherit; outline: none; border: none; }
 /* Container – sits in the hero's right grid column */
 .hero-orbital {
   position: relative;
-  width: 560px;
-  height: 560px;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
   z-index: 1;
   margin: auto;
   display: flex;
   align-items: center;
   justify-content: center;
+  transform-origin: center center;
 }
 
 /* ── Stars layer ── */
@@ -2323,6 +2325,105 @@ input, select, textarea { font-family: inherit; outline: none; border: none; }
 .pi-purple { background: linear-gradient(135deg,#5B21B6,#7C3AED); box-shadow: 0 4px 18px rgba(124,58,237,0.60); }
 .pi-teal   { background: linear-gradient(135deg,#0F766E,#0D9488); box-shadow: 0 4px 18px rgba(13,148,136,0.60); }
 .pi-orange { background: linear-gradient(135deg,#C2410C,#EA580C); box-shadow: 0 4px 18px rgba(234,88,12,0.60);  }
+.pi-white  { background: #ffffff; box-shadow: 0 4px 18px rgba(255,255,255,0.50); overflow: hidden; padding: 4px; }
+
+.planet-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* ── HERO LOGOS SHOWCASE ── */
+.hero-logos-wrapper {
+  grid-column: 1 / -1;
+  margin-top: 3rem;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+}
+
+.hero-logos-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--green-light);
+  background: rgba(31, 166, 74, 0.12);
+  border: 1px solid rgba(31, 166, 74, 0.3);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+}
+
+.hero-logo-track-wrap {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  padding: 8px 0;
+}
+
+.hero-logo-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: heroLogoScroll 45s linear infinite;
+}
+
+.hero-logo-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes heroLogoScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hero-logo-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.45rem 1rem 0.45rem 0.5rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero-logo-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(31, 166, 74, 0.35);
+  background: #ffffff;
+}
+
+.hero-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 2px;
+}
+
+.hero-logo-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+}
 
 /* ── PLANET LABELS ── */
 .planet-lbl {
