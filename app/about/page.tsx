@@ -3,6 +3,7 @@ import Footer from '@/components/layout/Footer'
 import About from '@/components/sections/About'
 import Founders from '@/components/sections/Founders'
 import Timeline from '@/components/sections/Timeline'
+import VisionMission from '@/components/sections/VisionMission'
 
 export default function AboutPage() {
   return (
@@ -10,6 +11,7 @@ export default function AboutPage() {
       <Navbar />
       <main>
         <About />
+        <VisionMission />
         <Founders />
         <Timeline />
       </main>
