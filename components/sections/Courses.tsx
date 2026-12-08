@@ -7,13 +7,21 @@ import Link from 'next/link'
 const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 const tabs = [
-  { key: 'banking', label: 'Banking' },
-  { key: 'govt', label: 'Govt. Exams' },
-  { key: 'mba', label: 'MBA' },
-  { key: 'defence', label: 'Defence' },
-  { key: 'law', label: 'Law' },
-  { key: 'ug', label: 'Undergraduate' },
-  { key: 'tech', label: 'Technical' },
+  { key: 'banking', label: 'Banking', group: 'govt' },
+  { key: 'ssc', label: 'SSC', group: 'govt' },
+  { key: 'railway', label: 'Railway', group: 'govt' },
+  { key: 'insurance', label: 'Insurance', group: 'govt' },
+  { key: 'post', label: 'Post Office', group: 'govt' },
+  { key: 'defence', label: 'Defence', group: 'govt' },
+  { key: 'govt', label: 'Govt. Exams', group: 'govt' },
+  { key: 'mba', label: 'MBA', group: 'edu' },
+  { key: 'integrated', label: 'BBA + MBA', group: 'edu' },
+  { key: 'law', label: 'Law', group: 'edu' },
+  { key: 'mca', label: 'MCA', group: 'edu' },
+  { key: 'hotel', label: 'Hotel Mgt.', group: 'edu' },
+  { key: 'bba', label: 'BBA', group: 'edu' },
+  { key: 'ug', label: 'Undergraduate', group: 'edu' },
+  { key: 'tech', label: 'Technical', group: 'edu' },
 ]
 
 type CourseCard = { slug?: string; badge: string; badgeClass?: string; icon: string; iconClass?: string; name: string; desc: string; duration: string; eligibility: string; batch: string }
@@ -86,17 +94,17 @@ export default function Courses({ initialCourses }: CoursesProps) {
         law: { icon: 'fa-gavel' },
         ug: { icon: 'fa-graduation-cap' },
         tech: { icon: 'fa-laptop-code' },
+        ssc: { icon: 'fa-flag' },
+        railway: { icon: 'fa-train' },
+        insurance: { icon: 'fa-file-contract' },
+        post: { icon: 'fa-envelope' },
+        integrated: { icon: 'fa-layer-group', iconClass: 'green' },
+        mca: { icon: 'fa-laptop-code' },
+        hotel: { icon: 'fa-concierge-bell' },
+        bba: { icon: 'fa-briefcase' },
       }
 
-      const dynamicPanels: Record<string, CourseCard[]> = {
-        banking: [],
-        govt: [],
-        mba: [],
-        defence: [],
-        law: [],
-        ug: [],
-        tech: [],
-      }
+      const dynamicPanels: Record<string, CourseCard[]> = Object.fromEntries(tabs.map((t) => [t.key, []]))
       initialCourses.forEach((c: any) => {
         const cat = c.category
         if (dynamicPanels[cat]) {
@@ -144,7 +152,7 @@ export default function Courses({ initialCourses }: CoursesProps) {
         </div>
 
         <div className="course-tabs">
-          {tabs.map(t => (
+          {tabs.filter(t => coursesPanels[t.key]?.length).map(t => (
             <button key={t.key} className={`course-tab${activeTab === t.key ? ' active' : ''}`} onClick={() => switchTab(t.key)}>
               {t.label}
             </button>
