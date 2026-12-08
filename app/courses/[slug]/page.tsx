@@ -82,9 +82,62 @@ const COURSE_BY_SLUG_QUERY = defineQuery(`
     eligibility,
     batch,
     features,
+    conductingBody,
+    logoPath,
+    overview,
+    cutOffs,
+    importantDates,
+    analysis,
+    vacancies,
+    syllabus,
+    examPattern,
+    notification,
+    salary,
+    lastReviewed,
     "imageUrl": image.asset->url
   }
 `)
+
+const EXAM_SECTIONS: { key: string; title: string }[] = [
+  { key: 'overview', title: 'Overview' },
+  { key: 'notification', title: 'Notification' },
+  { key: 'importantDates', title: 'Tentative Dates' },
+  { key: 'vacancies', title: 'Vacancies' },
+  { key: 'examPattern', title: 'Exam Pattern' },
+  { key: 'syllabus', title: 'Syllabus' },
+  { key: 'cutOffs', title: 'Cut Offs' },
+  { key: 'analysis', title: 'Analysis' },
+  { key: 'salary', title: 'Salary' },
+]
+
+const EXAM_INFO_CSS = `
+/* ── Exam information sections (course detail) ── */
+.exam-info { margin-top: 8px; }
+.exam-info-nav {
+  position: sticky; top: 76px; z-index: 5;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px 0; margin-bottom: 8px;
+  background: var(--background, #fff);
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+.exam-info-nav::-webkit-scrollbar { display: none; }
+.exam-info-nav a {
+  flex: none; padding: 7px 14px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+  color: #0B3D91; background: rgba(11,61,145,0.07); border: 1px solid rgba(11,61,145,0.15);
+  transition: background .2s, color .2s;
+}
+.exam-info-nav a:hover { background: #0B3D91; color: #fff; }
+.exam-info-section { scroll-margin-top: 140px; margin-top: 36px; }
+.exam-info-section ul { list-style: disc; padding-left: 1.4rem; }
+.exam-info-note { margin-top: 32px; font-size: 0.8rem; color: var(--muted-foreground, #64748b); font-style: italic; }
+`
+
+const CATEGORY_LABELS: Record<string, string> = {
+  banking: 'Banking', ssc: 'SSC', railway: 'Railway', insurance: 'Insurance', post: 'Post Office',
+  defence: 'Defence', mba: 'MBA', integrated: 'BBA + MBA', law: 'Law', mca: 'MCA', hotel: 'Hotel Management',
+  bba: 'BBA', govt: 'Govt. Exams', ug: 'Undergraduate', tech: 'Technical',
+}
 
 const CATEGORY_THEMES: Record<string, { bg: string; text: string; gradient: string; lightBg: string; border: string; badgeColor: string }> = {
   banking: {
@@ -236,9 +289,9 @@ Through a structured daily schedule of interactive lectures, practice worksheets
                 <div className="space-y-4">
                   <div className="flex flex-wrap gap-2 items-center">
                     <span className={`course-badge badge-${course.category}`}>
-                      {course.category}
+                      {CATEGORY_LABELS[course.category] || course.category}
                     </span>
-                    {course.badge && (
+                    {course.badge && course.badge.toLowerCase() !== (CATEGORY_LABELS[course.category] || course.category).toLowerCase() && (
                       <span className="course-badge" style={{ background: '#F59E0B', color: '#fff' }}>
                         {course.badge}
                       </span>
@@ -255,11 +308,12 @@ Through a structured daily schedule of interactive lectures, practice worksheets
 
               {/* Course Media / Visual Placeholder */}
               <div className="course-media-box">
-                {course.imageUrl ? (
+                {course.imageUrl || course.logoPath ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={course.imageUrl}
+                    src={course.imageUrl || encodeURI(course.logoPath)}
                     alt={course.name}
+                    style={course.imageUrl ? undefined : { objectFit: 'contain', padding: '9% 20%', background: '#fff' }}
                   />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-muted flex flex-col items-center justify-center p-6 text-center">
@@ -275,10 +329,12 @@ Through a structured daily schedule of interactive lectures, practice worksheets
               </div>
 
               {/* Course Overview */}
-              <div className="course-overview-section">
-                <h2 className="course-overview-title">Course Overview</h2>
+              <div className="course-overview-section" id="exam-overview">
+                <h2 className="course-overview-title">{course.overview?.length ? `${course.name} Overview` : 'Course Overview'}</h2>
                 <div className="course-overview-text">
-                  {typeof course.detailedDesc === 'string' || !course.detailedDesc ? (
+                  {course.overview?.length ? (
+                    <PortableText value={course.overview} components={portableTextComponents} />
+                  ) : typeof course.detailedDesc === 'string' || !course.detailedDesc ? (
                     detailedDescription.split('\n\n').map((para: string, i: number) => (
                       <p key={i}>{para}</p>
                     ))
@@ -287,6 +343,31 @@ Through a structured daily schedule of interactive lectures, practice worksheets
                   )}
                 </div>
               </div>
+
+              {/* Exam information (from Sanity) */}
+              {EXAM_SECTIONS.some((sec) => course[sec.key]?.length) && (
+                <div className="exam-info">
+                  <style>{EXAM_INFO_CSS}</style>
+                  <nav className="exam-info-nav" aria-label="Exam information">
+                    {EXAM_SECTIONS.filter((sec) => course[sec.key]?.length).map((sec) => (
+                      <a key={sec.key} href={`#exam-${sec.key}`}>{sec.title}</a>
+                    ))}
+                  </nav>
+                  {EXAM_SECTIONS.filter((sec) => sec.key !== 'overview' && course[sec.key]?.length).map((sec) => (
+                    <section key={sec.key} id={`exam-${sec.key}`} className="exam-info-section">
+                      <h2 className="course-overview-title">{course.name} {sec.title}</h2>
+                      <div className="course-overview-text">
+                        <PortableText value={course[sec.key]} components={portableTextComponents} />
+                      </div>
+                    </section>
+                  ))}
+                  {course.lastReviewed && (
+                    <p className="exam-info-note">
+                      Exam information last reviewed on {new Date(course.lastReviewed).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. Always confirm dates and figures on the official website{course.conductingBody ? ` of ${course.conductingBody}` : ''}.
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* Course Key Features */}
               <div className="course-features-section">
