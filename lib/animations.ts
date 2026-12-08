@@ -122,7 +122,8 @@ export function initScrollAnimations() {
 
   // Counter animation
   gsap.utils.toArray<HTMLElement>('.counter-num').forEach((el) => {
-    const target = parseInt(el.dataset.target || '0', 10)
+    const target = parseFloat(el.dataset.target || '0')
+    const decimals = parseInt(el.dataset.decimals || '0', 10)
     ScrollTrigger.create({
       trigger: el,
       start: 'top 90%',
@@ -130,7 +131,8 @@ export function initScrollAnimations() {
       onEnter: () => {
         gsap.to({ val: 0 }, {
           val: target, duration: 2, ease: 'power2.out',
-          onUpdate() { el.textContent = Math.round(((this as unknown as gsap.core.Tween).targets()[0] as { val: number }).val).toLocaleString() },
+          onUpdate() { const v = ((this as unknown as gsap.core.Tween).targets()[0] as { val: number }).val
+          el.textContent = decimals ? v.toFixed(decimals) : Math.round(v).toLocaleString() },
         })
       },
     })
