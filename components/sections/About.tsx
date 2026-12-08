@@ -7,10 +7,7 @@ export default function About() {
         <div className="about-grid">
           <div className="about-images parallax-section">
             <div className="about-img-main">
-              <Image src="/images/acs-team-banner.jpeg" alt="ACS Academy Faculty Team" loading="lazy" width={600} height={400} />
-            </div>
-            <div className="about-img-side">
-              <Image src="/images/why-choose-acs-infographic.jpeg" alt="Why Choose ACS Academy" loading="lazy" width={300} height={300} />
+              <Image src="/images/team-acs.jpg" alt="ACS Academy founders and faculty team at our Karve Road centre, Pune" loading="lazy" width={1600} height={898} />
             </div>
             <div className="about-exp-badge glass-card">
               <span className="exp-num">15+</span>
