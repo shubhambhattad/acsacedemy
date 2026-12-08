@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import Link from 'next/link'
 
@@ -128,6 +128,15 @@ export default function Courses({ initialCourses }: CoursesProps) {
     return panels
   })()
 
+  const firstTab = tabs.find((t) => coursesPanels[t.key]?.length)?.key || 'banking'
+  const currentTab = coursesPanels[activeTab]?.length ? activeTab : firstTab
+
+  useEffect(() => {
+    const cat = new URLSearchParams(window.location.search).get('cat')
+    if (cat && tabs.some((t) => t.key === cat)) switchTab(cat)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const switchTab = (key: string) => {
     setActiveTab(key)
     requestAnimationFrame(() => {
@@ -151,16 +160,30 @@ export default function Courses({ initialCourses }: CoursesProps) {
           <p className="section-sub">Comprehensive coaching for all major competitive exams</p>
         </div>
 
-        <div className="course-tabs">
-          {tabs.filter(t => coursesPanels[t.key]?.length).map(t => (
-            <button key={t.key} className={`course-tab${activeTab === t.key ? ' active' : ''}`} onClick={() => switchTab(t.key)}>
-              {t.label}
-            </button>
-          ))}
-        </div>
+        {[{ group: 'govt', title: 'Government Exams' }, { group: 'edu', title: 'Educational Entrance Exams' }].map((g) => {
+          const groupTabs = tabs.filter((t) => t.group === g.group && coursesPanels[t.key]?.length)
+          if (!groupTabs.length) return null
+          return (
+            <div key={g.group} className="course-tab-group">
+              <div className="course-tab-group-title">{g.title}</div>
+              <div className="course-tabs">
+                {groupTabs.map((t) => (
+                  <button key={t.key} className={`course-tab${currentTab === t.key ? ' active' : ''}`} onClick={() => switchTab(t.key)}>
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
+        })}
+        <style>{`
+          .course-tab-group + .course-tab-group { margin-top: -1.5rem; }
+          .course-tab-group .course-tabs { margin-bottom: 2.25rem; }
+          .course-tab-group-title { text-align: center; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-500, #64748b); margin-bottom: 12px; }
+        `}</style>
 
         {Object.entries(coursesPanels).map(([key, cards]) => (
-          <div key={key} className={`course-panel${activeTab === key ? ' active' : ''}`} id={`panel-${key}`}>
+          <div key={key} className={`course-panel${currentTab === key ? ' active' : ''}`} id={`panel-${key}`}>
             <div className="course-grid">
               {cards.map(c => (
                 <div key={c.name} className="course-card glass-card" data-tilt data-tilt-max="8">
