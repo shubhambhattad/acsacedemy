@@ -40,6 +40,16 @@ const EXAM_LOGOS = [
   { name: 'NCHMCT JEE', src: '/Logos/Entrance/NCHMCT JEE Logo.jpg' },
 ]
 
+const GOVT_LOGOS = EXAM_LOGOS.filter((l) => l.src.includes('/Govt Exams/'))
+const ENTRANCE_LOGOS = EXAM_LOGOS.filter((l) => l.src.includes('/Entrance/'))
+const DEFENCE_LOGOS = EXAM_LOGOS.filter((l) => l.src.includes('/Defence/'))
+
+const ORBIT_RINGS = [
+  { cls: 'ring-outer', logos: GOVT_LOGOS, offset: 0 },
+  { cls: 'ring-mid', logos: ENTRANCE_LOGOS, offset: 15 },
+  { cls: 'ring-inner', logos: DEFENCE_LOGOS, offset: 0 },
+]
+
 export default function Hero() {
   useEffect(() => {
     // Skip particles on mobile — saves CPU significantly
@@ -147,121 +157,24 @@ export default function Hero() {
           <div className="orb-pulse p3"></div>
         </div>
 
-        {/* Inner Ring */}
-        <div className="orb-ring ring-inner">
-          <div className="planet-arm" style={{ '--ia': '0deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Govt Exams/SBI Logo.jpg" alt="SBI Bank" width={40} height={40} className="planet-img" />
+        {/* Rings (logos only): outer = Govt exams, middle = Entrance exams, inner = Defence */}
+        {ORBIT_RINGS.map((ring) => (
+          <div key={ring.cls} className={`orb-ring ${ring.cls}`}>
+            {ring.logos.map((logo, i) => (
+              <div
+                key={logo.name}
+                className="planet-arm"
+                style={{ '--ia': `${(360 / ring.logos.length) * i + ring.offset}deg` } as React.CSSProperties}
+              >
+                <div className="planet-wrap">
+                  <div className="planet-icon pi-white" title={logo.name}>
+                    <Image src={logo.src} alt={logo.name} width={48} height={48} className="planet-img" />
+                  </div>
+                </div>
               </div>
-              <span className="planet-lbl">SBI Bank</span>
-            </div>
+            ))}
           </div>
-          <div className="planet-arm" style={{ '--ia': '120deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Govt Exams/SSC_Logo.png" alt="SSC" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">SSC Exam</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '240deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Entrance/MBA CAT.png" alt="MBA CAT" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">MBA CAT</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Mid Ring */}
-        <div className="orb-ring ring-mid">
-          <div className="planet-arm" style={{ '--ia': '20deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Defence/NDA.jpg" alt="NDA" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">NDA Defence</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '110deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Entrance/LAW CLAT Logo.jpg" alt="CLAT" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">CLAT Law</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '200deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Entrance/CUET Logo.jpg" alt="CUET" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">CUET</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '290deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Entrance/MCA CET Logo.jpg" alt="MCA CET" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">MCA CET</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Outer Ring */}
-        <div className="orb-ring ring-outer">
-          <div className="planet-arm" style={{ '--ia': '0deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Govt Exams/ibpslogo.png" alt="IBPS" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">IBPS PO</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '60deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Govt Exams/RRB Logo.png" alt="Railway RRB" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">Railway RRB</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '120deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Defence/CDS.jpg" alt="CDS" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">CDS Defence</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '180deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Govt Exams/RBI.jpg" alt="RBI" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">RBI Grade B</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '240deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Entrance/SNAP Logo.png" alt="SNAP" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">SNAP Exam</span>
-            </div>
-          </div>
-          <div className="planet-arm" style={{ '--ia': '300deg' } as React.CSSProperties}>
-            <div className="planet-wrap">
-              <div className="planet-icon pi-white">
-                <Image src="/Logos/Entrance/NIMCET Logo.png" alt="NIMCET" width={40} height={40} className="planet-img" />
-              </div>
-              <span className="planet-lbl">NIMCET</span>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Target Exams Logo Marquee Showcase */}
@@ -289,9 +202,9 @@ export default function Hero() {
 
       <div className="hero-counters">
         <div className="counter-item"><span className="counter-num" data-target="15">0</span><span className="counter-plus">+</span><p>Years Experience</p></div>
-        <div className="counter-item"><span className="counter-num" data-target="10000">0</span><span className="counter-plus">+</span><p>Students Trained</p></div>
-        <div className="counter-item"><span className="counter-num" data-target="5000">0</span><span className="counter-plus">+</span><p>Success Stories</p></div>
-        <div className="counter-item"><span className="counter-num" data-target="50">0</span><span className="counter-plus">+</span><p>Expert Faculty</p></div>
+        <div className="counter-item"><span className="counter-num" data-target="4.8" data-decimals="1">0</span><span className="counter-plus"> Lacs+</span><p>Students Trained</p></div>
+        <div className="counter-item"><span className="counter-num" data-target="1.8" data-decimals="1">0</span><span className="counter-plus"> Lacs+</span><p>Success Stories</p></div>
+        <div className="counter-item"><span className="counter-num" data-target="48">0</span><span className="counter-plus">+</span><p>Expert Faculties</p></div>
       </div>
 
       <div className="hero-scroll">
