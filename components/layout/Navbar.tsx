@@ -52,14 +52,21 @@ export default function Navbar() {
           <li><Link href="/about" className="nav-link" onClick={closeMenu}>About Us</Link></li>
           <li className="dropdown">
             <Link href="/courses" className="nav-link" onClick={closeMenu}>Courses <i className="fas fa-chevron-down"></i></Link>
-            <div className="dropdown-menu">
-              <Link href="/courses" onClick={closeMenu}>Banking Exams</Link>
-              <Link href="/courses" onClick={closeMenu}>SSC &amp; Govt</Link>
-              <Link href="/courses" onClick={closeMenu}>MBA Entrance</Link>
-              <Link href="/courses" onClick={closeMenu}>Defence</Link>
-              <Link href="/courses" onClick={closeMenu}>Law Entrance</Link>
-              <Link href="/courses" onClick={closeMenu}>MCA / IT</Link>
-              <Link href="/courses" onClick={closeMenu}>CUET / BBA</Link>
+            <div className="dropdown-menu dropdown-grouped">
+              <span className="dropdown-group-title">Government Exams</span>
+              <a href="/courses?cat=banking#courses" onClick={closeMenu}>Banking</a>
+              <a href="/courses?cat=ssc#courses" onClick={closeMenu}>SSC</a>
+              <a href="/courses?cat=railway#courses" onClick={closeMenu}>Railway (RRB)</a>
+              <a href="/courses?cat=insurance#courses" onClick={closeMenu}>Insurance</a>
+              <a href="/courses?cat=post#courses" onClick={closeMenu}>Post Office</a>
+              <a href="/courses?cat=defence#courses" onClick={closeMenu}>Defence</a>
+              <span className="dropdown-group-title">Educational Entrance Exams</span>
+              <a href="/courses?cat=mba#courses" onClick={closeMenu}>MBA</a>
+              <a href="/courses?cat=integrated#courses" onClick={closeMenu}>BBA + MBA Integrated</a>
+              <a href="/courses?cat=law#courses" onClick={closeMenu}>Law</a>
+              <a href="/courses?cat=mca#courses" onClick={closeMenu}>MCA</a>
+              <a href="/courses?cat=hotel#courses" onClick={closeMenu}>Hotel Management</a>
+              <a href="/courses?cat=bba#courses" onClick={closeMenu}>BBA</a>
             </div>
           </li>
           <li><Link href="/success-stories" className="nav-link" onClick={closeMenu}>Success Stories</Link></li>
@@ -79,6 +86,14 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+      <style>{`
+        .dropdown-menu.dropdown-grouped { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; min-width: 460px; padding: 14px 6px; }
+        .dropdown-group-title { display: block; padding: 6px 20px 8px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #0B3D91; border-bottom: 1px solid var(--gray-100, #f1f5f9); margin: 0 12px 4px; }
+        @media (max-width: 768px) {
+          .dropdown-menu.dropdown-grouped { display: block; min-width: 0; padding: 8px 0; }
+          .dropdown-group-title { color: inherit; opacity: 0.7; border: 0; margin: 6px 0 0; }
+        }
+      `}</style>
     </header>
   )
 }
