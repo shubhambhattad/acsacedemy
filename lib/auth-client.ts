@@ -1,8 +1,9 @@
 import { createAuthClient } from 'better-auth/react'
 import { adminClient } from 'better-auth/client/plugins'
 
+// No baseURL: the client talks to /api/auth on whatever domain the page is
+// served from, so the session cookie is always set on that same domain.
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL || 'http://localhost:3000',
   plugins: [
     adminClient(),
   ],
