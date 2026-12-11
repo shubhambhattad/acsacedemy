@@ -1,28 +1,101 @@
-'use client'
+import { getGoogleReviews } from '@/lib/googleReviews'
 
-import { useEffect } from 'react'
+const PROFILE_FALLBACK =
+  'https://www.google.com/maps/search/?api=1&query=ACS+Academy+Sterling+Plaza+Deccan+Gymkhana+Pune'
 
-export default function GoogleReviews() {
-  useEffect(() => {
-    const existing = document.querySelector('script[src*="jotform.com/website-widgets"]')
-    if (!existing) {
-      const script = document.createElement('script')
-      script.src = 'https://www.jotform.com/website-widgets/embed/019f0ff07a817743a3dbf48397eed2c640f3'
-      document.getElementById('JFWebsiteWidget-019f0ff07a817743a3dbf48397eed2c640f3')?.after(script)
-    }
-  }, [])
+function Stars({ value }: { value: number }) {
+  return (
+    <span className="grv-stars" aria-label={`${value} out of 5 stars`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <i
+          key={i}
+          className={
+            value >= i ? 'fas fa-star' : value >= i - 0.5 ? 'fas fa-star-half-alt' : 'far fa-star'
+          }
+        />
+      ))}
+    </span>
+  )
+}
+
+/** Server component: reviews are fetched from Google and refreshed daily. */
+export default async function GoogleReviews() {
+  const data = await getGoogleReviews()
 
   return (
     <section className="google-reviews-sec section" id="google-reviews">
       <div className="container">
         <div className="section-header">
           <div className="section-tag">Google Reviews</div>
-          <h2 className="section-title split-text">What Students Say on <span className="gradient-text">Google</span></h2>
+          <h2 className="section-title split-text">
+            What Students Say on <span className="gradient-text">Google</span>
+          </h2>
           <p className="section-sub">Real reviews from real students — straight from our Google Business profile</p>
         </div>
-        <div className="google-reviews-widget-wrap">
-          <div id="JFWebsiteWidget-019f0ff07a817743a3dbf48397eed2c640f3"></div>
-        </div>
+
+        {data ? (
+          <>
+            <div className="grv-summary glass-card">
+              <div className="grv-summary-left">
+                <i className="fab fa-google grv-g" aria-hidden="true" />
+                <div>
+                  <div className="grv-score">
+                    <strong>{data.rating.toFixed(1)}</strong>
+                    <Stars value={data.rating} />
+                  </div>
+                  <p>Based on {data.total.toLocaleString('en-IN')} Google reviews</p>
+                </div>
+              </div>
+              <div className="grv-summary-actions">
+                <a href={data.mapsUrl} target="_blank" rel="noopener noreferrer" className="grv-btn ghost">
+                  See all reviews
+                </a>
+                <a href={data.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="grv-btn">
+                  <i className="fas fa-pen" /> Write a review
+                </a>
+              </div>
+            </div>
+
+            {data.reviews.length > 0 && (
+              <div className="grv-track" role="list">
+                {data.reviews.map((r, idx) => (
+                  <article className="grv-card" role="listitem" key={`${r.author}-${idx}`}>
+                    <header className="grv-card-head">
+                      {r.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={r.photo} alt="" className="grv-avatar" width={44} height={44} loading="lazy" referrerPolicy="no-referrer" />
+                      ) : (
+                        <span className="grv-avatar grv-avatar-fallback">{r.author.charAt(0)}</span>
+                      )}
+                      <div className="grv-meta">
+                        {r.authorUrl ? (
+                          <a href={r.authorUrl} target="_blank" rel="noopener noreferrer"><strong>{r.author}</strong></a>
+                        ) : (
+                          <strong>{r.author}</strong>
+                        )}
+                        <span>{r.when}</span>
+                      </div>
+                      <i className="fab fa-google grv-card-g" aria-hidden="true" />
+                    </header>
+                    <Stars value={r.rating} />
+                    <p className="grv-text">{r.text}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+            <p className="grv-note">Reviews update automatically every day from Google.</p>
+          </>
+        ) : (
+          <div className="grv-summary glass-card grv-empty">
+            <div className="grv-summary-left">
+              <i className="fab fa-google grv-g" aria-hidden="true" />
+              <p>Read what our students say about ACS Academy on Google.</p>
+            </div>
+            <a href={PROFILE_FALLBACK} target="_blank" rel="noopener noreferrer" className="grv-btn">
+              View Google reviews
+            </a>
+          </div>
+        )}
       </div>
     </section>
   )
