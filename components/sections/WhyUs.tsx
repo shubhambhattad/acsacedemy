@@ -5,7 +5,7 @@ const cards = [
   { icon:'fa-book-open', title:'Study Material', desc:'Adda247 Study Material, Quantitative Aptitude, Reasoning, English, GK, Current Affairs & more', num:'04' },
   { icon:'fa-laptop-code', title:'Online Test Series', desc:'Topic-wise tests, Mock Tests, Previous Year Paper Tests with detailed performance analysis', num:'05' },
   { icon:'fa-mobile-alt', title:'Premium Mobile App', desc:'AI-Based Digital Board Learning with Modern Technology – learn anytime, anywhere', num:'06' },
-  { icon:'fa-building', title:'Library Facilities', desc:'Spacious reading room, vast collection of books, quiet study space at our Karve Road centre', num:'07' },
+  { icon:'fa-building', title:'Library Facilities', desc:'Spacious reading room, vast collection of books, quiet study space at our Deccan Gymkhana centre', num:'07' },
   { icon:'fa-handshake', title:'Interview Preparation', desc:'Complete personality development, group discussions, and mock interview sessions', num:'08' },
 ]
 

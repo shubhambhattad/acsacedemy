@@ -27,7 +27,7 @@ const onest = Onest({
 export const metadata: Metadata = {
   title: 'ACS Academy Pune | Best Coaching for Banking, SSC, MBA, Defence, Law, MCA & CUET',
   description: 'ACS Academy Pune – 15+ years of excellence in competitive exam coaching. Expert coaching for Banking (IBPS, SBI, RBI), SSC, MBA CET/CAT, NDA/CDS Defence, CLAT Law, MCA CET, CUET & more. Join 10,000+ successful students.',
-  keywords: 'ACS Academy Pune, Best Banking Coaching Pune, SSC Coaching Pune, MBA CET Coaching Pune, NDA Coaching Pune, CLAT Coaching Pune, MCA CET Coaching Pune, CUET Coaching Pune, Competitive Exam Coaching Kothrud Pune',
+  keywords: 'ACS Academy Pune, Best Banking Coaching Pune, SSC Coaching Pune, MBA CET Coaching Pune, NDA Coaching Pune, CLAT Coaching Pune, MCA CET Coaching Pune, CUET Coaching Pune, Competitive Exam Coaching Deccan Gymkhana Pune',
   robots: 'index, follow, max-image-preview:large, max-snippet:-1',
   alternates: { canonical: 'https://www.acsacademy.co.in/' },
   openGraph: {
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   other: {
     'geo.region': 'IN-MH',
     'geo.placename': 'Pune',
-    'geo.position': '18.5049;73.8262',
+    'geo.position': '18.5196;73.8436',
   },
 }
 
@@ -58,14 +58,14 @@ const jsonLd = {
   name: 'ACS Academy',
   url: 'https://www.acsacademy.co.in/',
   logo: 'https://www.acsacademy.co.in/images/logo.jpeg',
-  telephone: '+918149895185',
-  email: 'info@acsacademy.co.in',
+  telephone: ['+918149895185', '+918788775007'],
+  email: 'acs360katta@gmail.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Karve Road, Kothrud',
+    streetAddress: '1st Floor, Sterling Plaza, 1262 B, Jangali Maharaj Road, Opp. Sai Petrol Pump, Deccan Gymkhana',
     addressLocality: 'Pune',
     addressRegion: 'Maharashtra',
-    postalCode: '411038',
+    postalCode: '411004',
     addressCountry: 'IN',
   },
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '2847', bestRating: '5' },

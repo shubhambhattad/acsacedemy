@@ -7,7 +7,7 @@ export default function About() {
         <div className="about-grid">
           <div className="about-images parallax-section">
             <div className="about-img-main">
-              <Image src="/images/team-acs.jpg" alt="ACS Academy founders and faculty team at our Karve Road centre, Pune" loading="lazy" width={1600} height={898} />
+              <Image src="/images/team-acs.jpg" alt="ACS Academy founders and faculty team at our Deccan Gymkhana centre, Pune" loading="lazy" width={1600} height={898} />
             </div>
             <div className="about-exp-badge glass-card">
               <span className="exp-num">15+</span>
@@ -17,7 +17,7 @@ export default function About() {
           <div className="about-content">
             <div className="section-tag">About ACS Academy</div>
             <h2 className="section-title split-text">Why Thousands of Aspirants Trust <span className="gradient-text">ACS Academy</span></h2>
-            <p className="about-para">Founded in 2010 with a singular vision — to make world-class competitive exam coaching accessible to every aspirant in Pune — ACS Academy has grown into one of Maharashtra&apos;s most trusted educational institutions. Located at Karve Road, Pune, we have been shaping futures for over 15 years.</p>
+            <p className="about-para">Founded in 2010 with a singular vision — to make world-class competitive exam coaching accessible to every aspirant in Pune — ACS Academy has grown into one of Maharashtra&apos;s most trusted educational institutions. Located at Deccan Gymkhana (J.M. Road), Pune, we have been shaping futures for over 15 years.</p>
             <div className="about-features">
               <div className="about-feat"><div className="af-icon"><i className="fas fa-user-graduate"></i></div><div><h4>Personalized Mentoring</h4><p>1-on-1 doubt sessions with expert faculty</p></div></div>
               <div className="about-feat"><div className="af-icon"><i className="fas fa-laptop"></i></div><div><h4>Hybrid Learning</h4><p>Attend class offline or online – your choice</p></div></div>
