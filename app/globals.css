@@ -3941,3 +3941,7 @@ html { scroll-behavior: smooth; }
   .nav-links.open .dropdown-menu a:active { background: rgba(255,255,255,0.1); color: #fff; padding-left: 26px; }
   .nav-links.open .dropdown-group-title { color: var(--green-light, #4ade80); opacity: 1; }
 }
+
+/* Standalone /assessment page: clear the fixed navbar and fill the screen */
+.assessment-page .assessment { padding-top: 140px; min-height: 100vh; }
+@media (max-width: 768px) { .assessment-page .assessment { padding-top: 110px; } }

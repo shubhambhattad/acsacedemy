@@ -69,6 +69,7 @@ export default function Navbar() {
               <a href="/courses?cat=bba#courses" onClick={closeMenu}>BBA</a>
             </div>
           </li>
+          <li><Link href="/assessment" className="nav-link" onClick={closeMenu}>Assessment</Link></li>
           <li><Link href="/success-stories" className="nav-link" onClick={closeMenu}>Success Stories</Link></li>
           <li><Link href="/faculty" className="nav-link" onClick={closeMenu}>Faculty</Link></li>
           <li><Link href="/blog" className="nav-link" onClick={closeMenu}>Blogs</Link></li>
