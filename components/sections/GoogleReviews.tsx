@@ -83,7 +83,7 @@ export default async function GoogleReviews() {
                 ))}
               </div>
             )}
-            <p className="grv-note">Reviews update automatically every day from Google.</p>
+            <p className="grv-note">Live from Google — updated automatically.</p>
           </>
         ) : (
           <div className="grv-summary glass-card grv-empty">

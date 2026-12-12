@@ -1,6 +1,6 @@
 /**
  * Google reviews for the ACS Academy Business Profile, pulled from the
- * Google Places API (New). Cached for 24h under the `google-reviews` tag;
+ * Google Places API (New). Cached for 1h under the `google-reviews` tag;
  * the daily Vercel cron (/api/cron/google-reviews) forces a refresh.
  *
  * Env:
@@ -13,6 +13,8 @@
 
 export const REVIEWS_TAG = 'google-reviews'
 const DAY = 60 * 60 * 24
+const HOUR = 60 * 60
+const MIN_STARS = 4 // only show 4–5 star reviews
 const SEARCH_QUERY = 'ACS Academy Sterling Plaza Jangali Maharaj Road Deccan Gymkhana Pune'
 
 export type GoogleReview = {
@@ -72,7 +74,7 @@ export async function getGoogleReviews(): Promise<GoogleReviewsData | null> {
         'X-Goog-Api-Key': key,
         'X-Goog-FieldMask': 'displayName,rating,userRatingCount,googleMapsUri,reviews',
       },
-      next: { revalidate: DAY, tags: [REVIEWS_TAG] },
+      next: { revalidate: HOUR, tags: [REVIEWS_TAG] },
     })
     if (!res.ok) {
       console.error('[google-reviews] Places API', res.status, await res.text())
@@ -90,7 +92,7 @@ export async function getGoogleReviews(): Promise<GoogleReviewsData | null> {
         when: r.relativePublishTimeDescription ?? '',
         publishTime: r.publishTime,
       }))
-      .filter((r) => r.text.length > 0)
+      .filter((r) => r.text.length > 0 && r.rating >= MIN_STARS)
       .sort((a, b) => (b.publishTime ?? '').localeCompare(a.publishTime ?? ''))
 
     return {
