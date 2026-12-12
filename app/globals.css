@@ -3915,3 +3915,14 @@ html { scroll-behavior: smooth; }
   pointer-events: none;
 }
 
+
+/* -------- MOBILE OVERFLOW FIX --------
+   A plain `1fr` grid column grows to its widest child's min-content width.
+   The hero's logo marquee and long course content were stretching the single
+   mobile column to ~1000-1200px, so text and buttons ran off-screen on phones. */
+@media (max-width: 1024px) {
+  .hero,
+  .course-details-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero > *,
+  .course-details-grid > * { min-width: 0; }
+}
