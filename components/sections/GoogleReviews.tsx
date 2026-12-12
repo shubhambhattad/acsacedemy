@@ -3,7 +3,7 @@ import TrustindexWidget from './TrustindexWidget'
 
 // Trustindex widget ID (the part after loader.js? in their embed code).
 // When set, the Trustindex widget is shown instead of the Places API cards.
-const TRUSTINDEX_WIDGET_ID = process.env.NEXT_PUBLIC_TRUSTINDEX_WIDGET_ID || ''
+const TRUSTINDEX_WIDGET_ID = process.env.NEXT_PUBLIC_TRUSTINDEX_WIDGET_ID || '8a35ba7874236648559610414e3'
 
 const PROFILE_FALLBACK =
   'https://www.google.com/maps/search/?api=1&query=ACS+Academy+Sterling+Plaza+Deccan+Gymkhana+Pune'
