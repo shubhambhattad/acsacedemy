@@ -20,12 +20,15 @@ if (process.env.NODE_ENV === 'development') {
   if (!global._mongoClientPromise) {
     client = new MongoClient(uri, options)
     global._mongoClientPromise = client.connect()
+    global._mongoClientPromise.catch((err) => console.error('[mongodb] connection failed:', err?.message))
   }
   clientPromise = global._mongoClientPromise
 } else {
   // In production, create a new client
   client = new MongoClient(uri, options)
   clientPromise = client.connect()
+  // Log instead of crashing the process (e.g. during `next build`) if the DB is unreachable.
+  clientPromise.catch((err) => console.error('[mongodb] connection failed:', err?.message))
 }
 
 export default clientPromise
