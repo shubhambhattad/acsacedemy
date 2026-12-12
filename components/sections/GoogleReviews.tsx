@@ -1,4 +1,9 @@
 import { getGoogleReviews } from '@/lib/googleReviews'
+import TrustindexWidget from './TrustindexWidget'
+
+// Trustindex widget ID (the part after loader.js? in their embed code).
+// When set, the Trustindex widget is shown instead of the Places API cards.
+const TRUSTINDEX_WIDGET_ID = process.env.NEXT_PUBLIC_TRUSTINDEX_WIDGET_ID || ''
 
 const PROFILE_FALLBACK =
   'https://www.google.com/maps/search/?api=1&query=ACS+Academy+Sterling+Plaza+Deccan+Gymkhana+Pune'
@@ -20,6 +25,23 @@ function Stars({ value }: { value: number }) {
 
 /** Server component: reviews are fetched from Google and refreshed daily. */
 export default async function GoogleReviews() {
+  if (TRUSTINDEX_WIDGET_ID) {
+    return (
+      <section className="google-reviews-sec section" id="google-reviews">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">Google Reviews</div>
+            <h2 className="section-title split-text">
+              What Students Say on <span className="gradient-text">Google</span>
+            </h2>
+            <p className="section-sub">Real reviews from real students — straight from our Google Business profile</p>
+          </div>
+          <TrustindexWidget widgetId={TRUSTINDEX_WIDGET_ID} />
+        </div>
+      </section>
+    )
+  }
+
   const data = await getGoogleReviews()
 
   return (
