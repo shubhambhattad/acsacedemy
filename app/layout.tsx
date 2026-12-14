@@ -26,13 +26,13 @@ const onest = Onest({
 
 export const metadata: Metadata = {
   title: 'ACS Academy Pune | Best Coaching for Banking, SSC, MBA, Defence, Law, MCA & CUET',
-  description: 'ACS Academy Pune – 15+ years of excellence in competitive exam coaching. Expert coaching for Banking (IBPS, SBI, RBI), SSC, MBA CET/CAT, NDA/CDS Defence, CLAT Law, MCA CET, CUET & more. Join 10,000+ successful students.',
+  description: 'ACS Academy Pune – 16+ years of excellence in competitive exam coaching. Expert coaching for Banking (IBPS, SBI, RBI), SSC, MBA CET/CAT, NDA/CDS Defence, CLAT Law, MCA CET, CUET & more. Join 1,80,000+ students trained.',
   keywords: 'ACS Academy Pune, Best Banking Coaching Pune, SSC Coaching Pune, MBA CET Coaching Pune, NDA Coaching Pune, CLAT Coaching Pune, MCA CET Coaching Pune, CUET Coaching Pune, Competitive Exam Coaching Deccan Gymkhana Pune',
   robots: 'index, follow, max-image-preview:large, max-snippet:-1',
   alternates: { canonical: 'https://www.acsacademy.co.in/' },
   openGraph: {
     title: 'ACS Academy Pune | Best Competitive Exam Coaching',
-    description: "Pune's #1 coaching institute for Banking, SSC, MBA, Defence, Law, MCA & CUET. 15+ years, 10,000+ selections.",
+    description: "Pune's #1 coaching institute for Banking, SSC, MBA, Defence, Law, MCA & CUET. 16+ years, 48,000+ selections.",
     url: 'https://www.acsacademy.co.in/',
     siteName: 'ACS Academy Pune',
     locale: 'en_IN',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'ACS Academy Pune | Best Competitive Exam Coaching',
-    description: "Pune's #1 coaching for Banking, SSC, MBA, Defence, Law, MCA & CUET. 15+ years excellence.",
+    description: "Pune's #1 coaching for Banking, SSC, MBA, Defence, Law, MCA & CUET. 16+ years of excellence.",
     images: ['https://www.acsacademy.co.in/images/acs-team-banner.jpeg'],
   },
   other: {

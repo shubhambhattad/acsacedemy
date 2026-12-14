@@ -75,10 +75,17 @@ export default function Navbar() {
           <li><Link href="/blog" className="nav-link" onClick={closeMenu}>Blogs</Link></li>
           <li><Link href="/youtube" className="nav-link" onClick={closeMenu}>YouTube</Link></li>
           <li><Link href="/contact" className="nav-link" onClick={closeMenu}>Contact</Link></li>
+          <li className="nav-mobile-phones">
+            <a href="tel:+918149895185">📞 +91 8149895185</a>
+            <a href="tel:+918788775007">📞 +91 8788775007</a>
+          </li>
         </ul>
 
         <div className="nav-actions">
-          <a href="tel:+918149895185" className="nav-phone"><i className="fas fa-phone"></i> +91 81498 95185</a>
+          <div className="nav-phone">
+            <a href="tel:+918149895185">📞 +91 8149895185</a>
+            <a href="tel:+918788775007">📞 +91 8788775007</a>
+          </div>
           <Link href="/#counselling" className="btn-enroll magnetic" onClick={closeMenu}>Enroll Now</Link>
           <button className={`nav-toggle${menuOpen ? ' open' : ''}`} id="navToggle" aria-label="Menu" onClick={toggleMenu}>
             <span ref={el => { spansRef.current[0] = el }}></span>

@@ -22,7 +22,7 @@ export default function Timeline() {
               <div className="tl-content glass-card">
                 <div className="tl-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.photo} alt={`ACS Academy ${item.year} – ${item.milestone}`} loading="lazy" className="tl-photo" />
+                  <img src={item.photo} alt={`ACS Academy ${item.year} – ${item.milestone}`} loading="lazy" className={`tl-photo${item.photo.includes("team") ? " tl-team" : ""}`} />
                 </div>
                 <div className="tl-body">
                   <div className="tl-milestone">{item.milestone}</div>

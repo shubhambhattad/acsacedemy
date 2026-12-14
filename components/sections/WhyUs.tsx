@@ -29,10 +29,10 @@ export default function WhyUs() {
           ))}
         </div>
         <div className="why-bottom">
-          <div className="why-stat"><span className="ws-num">15+</span><span className="ws-label">Years of Excellence</span></div>
+          <div className="why-stat"><span className="ws-num">16+</span><span className="ws-label">Years of Excellence</span></div>
           <div className="why-stat"><span className="ws-num">1.8L+</span><span className="ws-label">Students Mentored</span></div>
           <div className="why-stat"><span className="ws-num">98%</span><span className="ws-label">Student Satisfaction</span></div>
-          <div className="why-stat"><span className="ws-num">50+</span><span className="ws-label">Expert Faculty</span></div>
+          <div className="why-stat"><span className="ws-num">15+</span><span className="ws-label">Expert Faculty</span></div>
           <div className="why-stat"><span className="ws-num">7+</span><span className="ws-label">Exam Categories</span></div>
         </div>
       </div>

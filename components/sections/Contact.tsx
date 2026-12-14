@@ -19,10 +19,12 @@ export default function Contact() {
               </div>
             </div>
             <div className="branch-info-row glass-card">
-              <div className="bi-item"><i className="fas fa-clock"></i><div><strong>Mon – Sat</strong><span>7:30 AM – 10:30 PM</span></div></div>
-              <div className="bi-item"><i className="fas fa-calendar-alt"></i><div><strong>Sunday</strong><span>9:00 AM – 2:00 PM</span></div></div>
-              <div className="bi-item"><i className="fas fa-bus"></i><div><strong>Nearest Landmark</strong><span>Opp. Sai Petrol Pump, J.M. Road</span></div></div>
-              <div className="bi-item"><i className="fas fa-parking"></i><div><strong>Parking</strong><span>Available on premises</span></div></div>
+              <ul className="bi-lines">
+                <li><span aria-hidden="true">⏱️</span> <strong>Monday to Saturday</strong> – 10 AM to 7 PM</li>
+                <li><span aria-hidden="true">📆</span> <strong>Sunday</strong> – 11 AM to 3 PM</li>
+                <li><span aria-hidden="true">🛣️</span> <strong>Nearest Landmark</strong> – Opp. Sai Petrol Pump, J M Road, Pune</li>
+                <li><span aria-hidden="true">🅿️</span> <strong>Parking</strong> – Available in &amp; outside of Premises</li>
+              </ul>
             </div>
             <div className="contact-details-card glass-card">
               <div className="cd-item"><i className="fas fa-phone"></i><div><strong>Call / WhatsApp</strong><span><a href="tel:+918149895185">+91 81498 95185</a> / <a href="tel:+918788775007">+91 87887 75007</a></span></div></div>

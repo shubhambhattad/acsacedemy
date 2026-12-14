@@ -3945,3 +3945,24 @@ html { scroll-behavior: smooth; }
 /* Standalone /assessment page: clear the fixed navbar and fill the screen */
 .assessment-page .assessment { padding-top: 140px; min-height: 100vh; }
 @media (max-width: 768px) { .assessment-page .assessment { padding-top: 110px; } }
+
+/* Contact – one-line timings */
+.branch-info-row:has(.bi-lines) { display: block; padding: 18px 22px; }
+.bi-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bi-lines li { font-size: 0.92rem; color: var(--gray-700, #374151); line-height: 1.5; }
+.bi-lines li strong { color: var(--gray-900, #111827); font-weight: 700; }
+
+/* Navbar – two phone numbers */
+.nav-phone { flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.25; }
+.nav-phone a { color: inherit; white-space: nowrap; }
+.nav-phone a:hover { color: var(--green); }
+.nav-mobile-phones { display: none; }
+@media (max-width: 768px) {
+  .nav-links.open .nav-mobile-phones { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 4px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.15); }
+  .nav-links.open .nav-mobile-phones a { color: #fff; font-weight: 600; font-size: 1rem; }
+}
+
+/* Roadmap – keep faces in frame */
+.tl-photo { object-position: center 20%; }
+.tl-img:has(.tl-team) { height: auto; aspect-ratio: 3 / 2; }
+.tl-photo.tl-team { object-position: center top; }

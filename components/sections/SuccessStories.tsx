@@ -31,9 +31,9 @@ export default function SuccessStories() {
           <p className="section-sub">Real students. Real results. Real pride.</p>
         </div>
         <div className="success-counters">
-          <div className="sc-item"><div className="sc-num counter-num" data-target="10000">9820</div><span className="sc-plus">+</span><p>Students Trained</p></div>
-          <div className="sc-item"><div className="sc-num counter-num" data-target="5000">4850</div><span className="sc-plus">+</span><p>Govt. Selections</p></div>
-          <div className="sc-item"><div className="sc-num counter-num" data-target="15">14</div><span className="sc-plus">+</span><p>Years of Excellence</p></div>
+          <div className="sc-item"><div className="sc-num counter-num" data-target="1.8" data-decimals="1">1.8</div><span className="sc-plus"> Lacs+</span><p>Students Trained</p></div>
+          <div className="sc-item"><div className="sc-num counter-num" data-target="48000">48,000</div><span className="sc-plus">+</span><p>Govt. &amp; Educational Entrance Selections</p></div>
+          <div className="sc-item"><div className="sc-num counter-num" data-target="16">16</div><span className="sc-plus">+</span><p>Years of Excellence</p></div>
           <div className="sc-item"><div className="sc-num counter-num" data-target="98">97</div><span className="sc-plus">%</span><p>Student Satisfaction</p></div>
         </div>
         <div className="testimonial-slider swiper" id="testimonialSwiper" ref={swiperRef}>

@@ -121,7 +121,7 @@ export default function Hero() {
           <span className="title-line reveal-text">Crack Your Dream Exam</span>
           <span className="title-line gradient-text reveal-text">With ACS Academy</span>
         </h1>
-        <p className="hero-sub reveal-text">15+ Years of Excellence in Competitive Exam Preparation</p>
+        <p className="hero-sub reveal-text">16+ Years of Excellence in Competitive Exam Preparation</p>
         <p className="hero-exams reveal-text">
           <span>Banking</span><span className="sep">|</span><span>SSC</span><span className="sep">|</span>
           <span>Defence</span><span className="sep">|</span><span>MBA</span><span className="sep">|</span>
@@ -201,10 +201,10 @@ export default function Hero() {
       </div>
 
       <div className="hero-counters">
-        <div className="counter-item"><span className="counter-num" data-target="15">0</span><span className="counter-plus">+</span><p>Years Experience</p></div>
-        <div className="counter-item"><span className="counter-num" data-target="4.8" data-decimals="1">0</span><span className="counter-plus"> Lacs+</span><p>Students Trained</p></div>
-        <div className="counter-item"><span className="counter-num" data-target="1.8" data-decimals="1">0</span><span className="counter-plus"> Lacs+</span><p>Success Stories</p></div>
-        <div className="counter-item"><span className="counter-num" data-target="48">0</span><span className="counter-plus">+</span><p>Expert Faculties</p></div>
+        <div className="counter-item"><span className="counter-num" data-target="16">0</span><span className="counter-plus">+</span><p>Years of Excellence</p></div>
+        <div className="counter-item"><span className="counter-num" data-target="1.8" data-decimals="1">0</span><span className="counter-plus"> Lacs+</span><p>Students Trained</p></div>
+        <div className="counter-item"><span className="counter-num" data-target="48000">0</span><span className="counter-plus">+</span><p>Success Stories</p></div>
+        <div className="counter-item"><span className="counter-num" data-target="15">0</span><span className="counter-plus">+</span><p>Expert Faculties</p></div>
       </div>
 
       <div className="hero-scroll">
